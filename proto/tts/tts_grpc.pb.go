@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v7.34.1
-// source: tts.proto
+// source: proto/tts/tts.proto
 
 package tts
 
@@ -119,5 +119,5 @@ var TTSService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "tts.proto",
+	Metadata: "proto/tts/tts.proto",
 }

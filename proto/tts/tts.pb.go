@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v7.34.1
-// source: tts.proto
+// source: proto/tts/tts.proto
 
 package tts
 
@@ -33,7 +33,7 @@ type SynthesizeRequest struct {
 
 func (x *SynthesizeRequest) Reset() {
 	*x = SynthesizeRequest{}
-	mi := &file_tts_proto_msgTypes[0]
+	mi := &file_proto_tts_tts_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45,7 +45,7 @@ func (x *SynthesizeRequest) String() string {
 func (*SynthesizeRequest) ProtoMessage() {}
 
 func (x *SynthesizeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tts_proto_msgTypes[0]
+	mi := &file_proto_tts_tts_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -58,7 +58,7 @@ func (x *SynthesizeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SynthesizeRequest.ProtoReflect.Descriptor instead.
 func (*SynthesizeRequest) Descriptor() ([]byte, []int) {
-	return file_tts_proto_rawDescGZIP(), []int{0}
+	return file_proto_tts_tts_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *SynthesizeRequest) GetText() string {
@@ -99,7 +99,7 @@ type SynthesizeResponse struct {
 
 func (x *SynthesizeResponse) Reset() {
 	*x = SynthesizeResponse{}
-	mi := &file_tts_proto_msgTypes[1]
+	mi := &file_proto_tts_tts_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -111,7 +111,7 @@ func (x *SynthesizeResponse) String() string {
 func (*SynthesizeResponse) ProtoMessage() {}
 
 func (x *SynthesizeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tts_proto_msgTypes[1]
+	mi := &file_proto_tts_tts_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -124,7 +124,7 @@ func (x *SynthesizeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SynthesizeResponse.ProtoReflect.Descriptor instead.
 func (*SynthesizeResponse) Descriptor() ([]byte, []int) {
-	return file_tts_proto_rawDescGZIP(), []int{1}
+	return file_proto_tts_tts_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *SynthesizeResponse) GetAudioPcm() []byte {
@@ -141,11 +141,11 @@ func (x *SynthesizeResponse) GetSampleRate() int32 {
 	return 0
 }
 
-var File_tts_proto protoreflect.FileDescriptor
+var File_proto_tts_tts_proto protoreflect.FileDescriptor
 
-const file_tts_proto_rawDesc = "" +
+const file_proto_tts_tts_proto_rawDesc = "" +
 	"\n" +
-	"\ttts.proto\x12\x03tts\"y\n" +
+	"\x13proto/tts/tts.proto\x12\x03tts\"y\n" +
 	"\x11SynthesizeRequest\x12\x12\n" +
 	"\x04text\x18\x01 \x01(\tR\x04text\x12\x1d\n" +
 	"\n" +
@@ -159,26 +159,26 @@ const file_tts_proto_rawDesc = "" +
 	"\n" +
 	"TTSService\x12=\n" +
 	"\n" +
-	"Synthesize\x12\x16.tts.SynthesizeRequest\x1a\x17.tts.SynthesizeResponseB)Z'github.com/chasedputnam/go-kokoro-tts/proto/ttsb\x06proto3"
+	"Synthesize\x12\x16.tts.SynthesizeRequest\x1a\x17.tts.SynthesizeResponseB1Z/github.com/chasedputnam/go-kokoro-tts/proto/ttsb\x06proto3"
 
 var (
-	file_tts_proto_rawDescOnce sync.Once
-	file_tts_proto_rawDescData []byte
+	file_proto_tts_tts_proto_rawDescOnce sync.Once
+	file_proto_tts_tts_proto_rawDescData []byte
 )
 
-func file_tts_proto_rawDescGZIP() []byte {
-	file_tts_proto_rawDescOnce.Do(func() {
-		file_tts_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_tts_proto_rawDesc), len(file_tts_proto_rawDesc)))
+func file_proto_tts_tts_proto_rawDescGZIP() []byte {
+	file_proto_tts_tts_proto_rawDescOnce.Do(func() {
+		file_proto_tts_tts_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_tts_tts_proto_rawDesc), len(file_proto_tts_tts_proto_rawDesc)))
 	})
-	return file_tts_proto_rawDescData
+	return file_proto_tts_tts_proto_rawDescData
 }
 
-var file_tts_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_tts_proto_goTypes = []any{
+var file_proto_tts_tts_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_proto_tts_tts_proto_goTypes = []any{
 	(*SynthesizeRequest)(nil),  // 0: tts.SynthesizeRequest
 	(*SynthesizeResponse)(nil), // 1: tts.SynthesizeResponse
 }
-var file_tts_proto_depIdxs = []int32{
+var file_proto_tts_tts_proto_depIdxs = []int32{
 	0, // 0: tts.TTSService.Synthesize:input_type -> tts.SynthesizeRequest
 	1, // 1: tts.TTSService.Synthesize:output_type -> tts.SynthesizeResponse
 	1, // [1:2] is the sub-list for method output_type
@@ -188,26 +188,26 @@ var file_tts_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_tts_proto_init() }
-func file_tts_proto_init() {
-	if File_tts_proto != nil {
+func init() { file_proto_tts_tts_proto_init() }
+func file_proto_tts_tts_proto_init() {
+	if File_proto_tts_tts_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tts_proto_rawDesc), len(file_tts_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_tts_tts_proto_rawDesc), len(file_proto_tts_tts_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_tts_proto_goTypes,
-		DependencyIndexes: file_tts_proto_depIdxs,
-		MessageInfos:      file_tts_proto_msgTypes,
+		GoTypes:           file_proto_tts_tts_proto_goTypes,
+		DependencyIndexes: file_proto_tts_tts_proto_depIdxs,
+		MessageInfos:      file_proto_tts_tts_proto_msgTypes,
 	}.Build()
-	File_tts_proto = out.File
-	file_tts_proto_goTypes = nil
-	file_tts_proto_depIdxs = nil
+	File_proto_tts_tts_proto = out.File
+	file_proto_tts_tts_proto_goTypes = nil
+	file_proto_tts_tts_proto_depIdxs = nil
 }

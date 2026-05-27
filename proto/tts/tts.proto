@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package tts;
 
-option go_package = "github.com/user/go-kokoro-tts/proto/tts";
+option go_package = "github.com/chasedputnam/go-kokoro-tts/proto/tts";
 
 service TTSService {
   // Synthesize converts text to raw PCM audio samples.
