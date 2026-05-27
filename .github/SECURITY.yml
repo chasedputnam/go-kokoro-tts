@@ -1,0 +1,6 @@
+# GitHub automatically enables private vulnerability reporting when this file exists.
+# See: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability
+contact_links:
+  - name: Security Policy
+    url: https://github.com/chasedputnam/go-kokoro-tts/security/advisories/new
+    about: Please report security vulnerabilities using GitHub's private vulnerability reporting.

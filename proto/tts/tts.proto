@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package tts;
+
+option go_package = "github.com/user/go-kokoro-tts/proto/tts";
+
+service TTSService {
+  // Synthesize converts text to raw PCM audio samples.
+  rpc Synthesize (SynthesizeRequest) returns (SynthesizeResponse);
+}
+
+message SynthesizeRequest {
+  string text       = 1; // Raw text to synthesize
+  string voice_name = 2; // Voice profile name (e.g. "af_heart")
+  string lang_code  = 3; // espeak-ng language code (default "en-us")
+  float  speed      = 4; // Speech speed multiplier (default 1.0)
+}
+
+message SynthesizeResponse {
+  bytes audio_pcm   = 1; // Raw little-endian float32 PCM samples, 24kHz mono
+  int32 sample_rate = 2; // Always 24000
+}
