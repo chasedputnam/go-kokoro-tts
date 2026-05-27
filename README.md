@@ -35,7 +35,7 @@ This project is in full feature parity with the original Python `kokoro-tts` imp
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/user/go-kokoro-tts.git
+git clone https://github.com/chasedputnam/go-kokoro-tts.git
 cd go-kokoro-tts
 ```
 
@@ -183,11 +183,11 @@ message SynthesizeResponse {
 
 ### Calling the sidecar from Go
 
-The generated client package is at `github.com/user/go-kokoro-tts/proto/tts`. A reference client implementation is available in `ai-radio-fm` at `generator/grpc_tts.go`.
+The generated client package is at `github.com/chasedputnam/go-kokoro-tts/proto/tts`. A reference client implementation is available in `ai-radio-fm` at `generator/grpc_tts.go`.
 
 ```go
 import (
-    ttspb "github.com/user/go-kokoro-tts/proto/tts"
+    ttspb "github.com/chasedputnam/go-kokoro-tts/proto/tts"
     "google.golang.org/grpc"
     "google.golang.org/grpc/credentials/insecure"
 )
@@ -223,11 +223,11 @@ package main
 
 import (
 	"log"
-	"github.com/user/go-kokoro-tts/pkg/api"
-	"github.com/user/go-kokoro-tts/pkg/model"
-	"github.com/user/go-kokoro-tts/pkg/text"
-	"github.com/user/go-kokoro-tts/pkg/voice"
-	"github.com/user/go-kokoro-tts/pkg/audio"
+	"github.com/chasedputnam/go-kokoro-tts/pkg/api"
+	"github.com/chasedputnam/go-kokoro-tts/pkg/model"
+	"github.com/chasedputnam/go-kokoro-tts/pkg/text"
+	"github.com/chasedputnam/go-kokoro-tts/pkg/voice"
+	"github.com/chasedputnam/go-kokoro-tts/pkg/audio"
 )
 
 func main() {
