@@ -8,9 +8,27 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    name: Build and Release
-    runs-on: ubuntu-latest
+  build:
+    name: Build ${{ matrix.goos }}-${{ matrix.goarch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            goos: linux
+            goarch: amd64
+          - runner: ubuntu-24.04-arm
+            goos: linux
+            goarch: arm64
+          - runner: macos-13
+            goos: darwin
+            goarch: amd64
+          - runner: macos-latest
+            goos: darwin
+            goarch: arm64
+          - runner: windows-latest
+            goos: windows
+            goarch: amd64
 
     steps:
       - name: Checkout code
@@ -24,34 +42,68 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
 
-      - name: Install espeak-ng (required for build tags)
+      - name: Install espeak-ng (Linux)
+        if: matrix.goos == 'linux'
         run: sudo apt-get install -y espeak-ng
 
-      - name: Build cross-platform binaries
+      - name: Install espeak-ng (macOS)
+        if: matrix.goos == 'darwin'
+        run: brew install espeak-ng
+
+      - name: Install espeak-ng (Windows)
+        if: matrix.goos == 'windows'
+        run: choco install espeak-ng
+
+      - name: Set version (Unix)
+        if: matrix.goos != 'windows'
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
+
+      - name: Set version (Windows)
+        if: matrix.goos == 'windows'
+        shell: pwsh
         run: |
-          VERSION=${GITHUB_REF_NAME#v}
-          echo "Building version: $VERSION"
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          echo "VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Build binaries (Unix)
+        if: matrix.goos != 'windows'
+        run: |
+          mkdir -p build
           LDFLAGS="-s -w -X main.version=${VERSION}"
+          GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -trimpath -ldflags "${LDFLAGS}" \
+            -o build/kokoro-${{ matrix.goos }}-${{ matrix.goarch }} ./cmd/kokoro
+          GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} go build -trimpath -ldflags "${LDFLAGS}" \
+            -o build/tts-server-${{ matrix.goos }}-${{ matrix.goarch }} ./cmd/tts-server
 
-          # Linux amd64
-          GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/kokoro-linux-amd64 ./cmd/kokoro
-          GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/tts-server-linux-amd64 ./cmd/tts-server
+      - name: Build binaries (Windows)
+        if: matrix.goos == 'windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build
+          $ldflags = "-s -w -X main.version=$env:VERSION"
+          go build -trimpath -ldflags $ldflags -o build/kokoro-windows-amd64.exe ./cmd/kokoro
+          go build -trimpath -ldflags $ldflags -o build/tts-server-windows-amd64.exe ./cmd/tts-server
 
-          # Linux arm64
-          GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/kokoro-linux-arm64 ./cmd/kokoro
-          GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/tts-server-linux-arm64 ./cmd/tts-server
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: binaries-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: build/
+          retention-days: 1
 
-          # macOS amd64
-          GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/kokoro-darwin-amd64 ./cmd/kokoro
-          GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/tts-server-darwin-amd64 ./cmd/tts-server
+  release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-          # macOS arm64 (Apple Silicon)
-          GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/kokoro-darwin-arm64 ./cmd/kokoro
-          GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/tts-server-darwin-arm64 ./cmd/tts-server
-
-          # Windows amd64
-          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/kokoro-windows-amd64.exe ./cmd/kokoro
-          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "${LDFLAGS}" -o build/tts-server-windows-amd64.exe ./cmd/tts-server
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: build/
+          merge-multiple: true
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

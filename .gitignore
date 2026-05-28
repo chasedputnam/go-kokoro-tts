@@ -26,6 +26,7 @@ debug_logs/
 .vscode/
 *.swp
 *.swo
+specs/
 
 # macOS
 .DS_Store
