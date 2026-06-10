@@ -6,7 +6,7 @@ require (
 	github.com/divan/num2words v1.0.3
 	github.com/ebitengine/oto/v3 v3.4.0
 	github.com/ledongthuc/pdf v0.0.0-20250511090121-5959a4027728
-	github.com/yalue/onnxruntime_go v1.30.0
+	github.com/yalue/onnxruntime_go v1.31.0
 	golang.org/x/net v0.54.0
 	google.golang.org/grpc v1.71.1
 	google.golang.org/protobuf v1.36.6
