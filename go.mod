@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/divan/num2words v1.0.3
-	github.com/ebitengine/oto/v3 v3.4.0
+	github.com/ebitengine/oto/v3 v3.4.1
 	github.com/ledongthuc/pdf v0.0.0-20250511090121-5959a4027728
 	github.com/yalue/onnxruntime_go v1.30.0
 	golang.org/x/net v0.54.0
